@@ -1,54 +1,42 @@
-<p align="center">
-  <img src="assets/header.svg" width="100%" alt="Priyanshu Bisht. Finding signal in noisy data: sonar, forest audio, auth logs, URLs." />
-</p>
+<img src="assets/header.svg" width="100%" alt="Priyanshu Bisht: finding signal in noisy data. An animated sonar waterfall with amber target boxes." />
 
-I build ML systems for data nobody wants to read by hand: sonar waterfalls, 24/7 forest audio, authentication logs, shortened links.
-Every project below solves the same problem: **separate the signal from the noise, then make the result usable by someone in the field.**
+Most of what I build is a detector of some kind: code that decides when a blip in sonar, audio, logs or a link is worth a human's attention. I'm a B.Tech student, and I work on these with teams. Each project below credits who built it with me.
 
-<br/>
+## projects · trigger: signal > noise
 
-### `signal / noise`
+Four team projects, one oscilloscope. Each channel opens its repo. Every detection lights up when the sweep reaches it, including one detection the model misses.
 
-| The noise | The signal | Project | The number, honestly |
-|---|---|---|---|
-| Side-scan sonar waterfalls | Ghost gear, drums, tyres, wrecks, with GPS + recovery route | [**Debris-Detection**](https://github.com/priyanshubisht2611-prog/Debris-Detection) | F1 **0.37** on a held-out ghost-gear split (398 images). Used as a candidate generator for an analyst, not a final call |
-| Forest audio, with no cell coverage | Bird species IDs on an ESP32, sent over LoRaWAN | [**EchoSense**](https://github.com/priyanshubisht2611-prog/echosense) | **22-byte** packet carries species, confidence, GPS and telemetry. 20 Kumaon species mapped |
-| Authentication logs | Brute-force attempts, plus a log trail you can't quietly rewrite | [**Sentinel Vault**](https://github.com/priyanshubisht2611-prog/Chaotic-coders_Tamper-Proof-Security-Log-Vault) | SHA-256 hash chain per time window, Merkle root anchored on-chain via `LogVault.sol` |
-| Shortened URLs | Phishing, caught before the redirect | [**LinkPulse**](https://github.com/priyanshubisht2611-prog/Chaotic--coders-Link-Pulse) | **99.52%** accuracy on the UCI PhiUSIIL benchmark, from 23 lexical/structural features |
+<img src="assets/scope-top.svg" width="100%" alt="Oscilloscope bezel. Trigger: signal greater than noise. Channels 1 to 4." /><br>
+<a href="https://github.com/Harshcodes04/Debris-Detection"><img src="assets/scope-ch1-sonar.svg" width="100%" alt="CH1 sonar, Debris-Detection (team project): one target hit, one missed. Ghost-gear held-out split of 398 images: precision 0.416, recall 0.330, F1 0.368." /></a><br>
+<a href="https://github.com/priyanshubisht2611-prog/echosense"><img src="assets/scope-ch2-acoustic.svg" width="100%" alt="CH2 acoustic, EchoSense (team project): an energy gate opens over a bird call and a 22-byte LoRa-style packet is built." /></a><br>
+<a href="https://github.com/priyanshubisht2611-prog/Chaotic-coders_Tamper-Proof-Security-Log-Vault"><img src="assets/scope-ch3-ledger.svg" width="100%" alt="CH3 ledger, Sentinel Vault (team project): auth events in fixed windows, SHA-256 chained, each window hash anchored to a contract. A burst of failed logins raises the risk score." /></a><br>
+<a href="https://github.com/priyanshubisht2611-prog/Chaotic--coders-Link-Pulse"><img src="assets/scope-ch4-url.svg" width="100%" alt="CH4 URL, LinkPulse (team project): a sample .example URL is scanned character by character and the risk gauge reads high. Reported 99.52% accuracy on a PhiUSIIL holdout." /></a>
 
-<br/>
+| Ch | Project | What it finds, and how | The number | Source |
+|---|---|---|---|---|
+| 1 | **[Debris-Detection](https://github.com/Harshcodes04/Debris-Detection)**<br><sub>team: [Harshcodes04](https://github.com/Harshcodes04), [akshatdalakoti-stack](https://github.com/akshatdalakoti-stack), [tiwariprachi3007](https://github.com/tiwariprachi3007), [surajofficiall1020-max](https://github.com/surajofficiall1020-max), [nehamehta914-dotcom](https://github.com/nehamehta914-dotcom), me</sub> | Ghost gear, drums, tyres and wrecks in side-scan sonar, geo-referenced from XTF navigation | P 0.416 · R 0.330 · F1 0.368 on a held-out ghost-gear split (398 images) | [README L40–41](https://github.com/Harshcodes04/Debris-Detection/blob/b3cc315eccc99c21f13dd625aa1855e2187333be/README.md?plain=1#L40-L41) |
+| 2 | **[EchoSense](https://github.com/priyanshubisht2611-prog/echosense)**<br><sub>team: Team Dugtrio</sub> | Bird calls in forest audio. An ESP32 records and energy-gates audio, and BirdNET species ID runs in the edge simulator | 22-byte LoRa-style packet format · 20 Kumaon species | [`simulator.py` L409–456](https://github.com/priyanshubisht2611-prog/echosense/blob/5e28c2d6d2ce7c5ad1290acb44ce8240bb8d6840/edge/simulator.py#L409-L456) |
+| 3 | **[Sentinel Vault](https://github.com/priyanshubisht2611-prog/Chaotic-coders_Tamper-Proof-Security-Log-Vault)**<br><sub>team: [nikshitpokhariya](https://github.com/nikshitpokhariya), me</sub> | Edits to auth logs after the fact, plus rule-based user risk scoring | Fixed windows (30 s in current code), SHA-256 chained, each window hash anchored via `LogVault.sol` | [`hash_windows.py` L10](https://github.com/priyanshubisht2611-prog/Chaotic-coders_Tamper-Proof-Security-Log-Vault/blob/f8c7980730b72857be408e9a6455a3eb2c7dcaf4/backend/hash_windows.py#L10) · [`LogVault.sol` L19](https://github.com/priyanshubisht2611-prog/Chaotic-coders_Tamper-Proof-Security-Log-Vault/blob/f8c7980730b72857be408e9a6455a3eb2c7dcaf4/blockchain/contracts/LogVault.sol#L19) |
+| 4 | **[LinkPulse](https://github.com/priyanshubisht2611-prog/Chaotic--coders-Link-Pulse)**<br><sub>team: [notevenmayank](https://github.com/notevenmayank), [sumitmehta5836](https://github.com/sumitmehta5836), [nikshitpokhariya](https://github.com/nikshitpokhariya), me</sub> | Phishing URLs, scored 0–100 by a 23-feature Random Forest (the `/scan` endpoint) | Reported 99.52% accuracy on a hostname-grouped PhiUSIIL holdout | [`evaluation_report.json` L3](https://github.com/priyanshubisht2611-prog/Chaotic--coders-Link-Pulse/blob/fb2904f7ff94ecbcdee26a3b09748af6d796d046/backend/ml/evaluation_report.json#L3) |
 
-### `field notes`
+<sub>Every number comes from a named split, holdout or format, not from general real-world accuracy. Source links are pinned to an exact commit. CH1 is a candidate generator for human analysts, not a final decision.</sub>
 
-> **The water tank lied.** My sonar detector scored mAP50 **0.988** on a clean water-tank dataset, **0.625** on real side-scan wrecks, and **0.310** on ghost gear. Domain shift *is* the problem. So I built an active-learning queue that sends the frames the model is least sure about to a human first.
+## signal chain
 
-> **Bandwidth is a design constraint, not an afterthought.** LoRaWAN airtime is tiny. EchoSense runs MFCC features and voice-activity detection *on the node*, then bit-packs everything into 22 bytes, so only conclusions leave the forest, never raw audio.
+| <img src="assets/icons/sense.svg" width="22" alt="" /><br>**Sense** | <img src="assets/icons/detect.svg" width="22" alt="" /><br>**Detect** | <img src="assets/icons/serve.svg" width="22" alt="" /><br>**Serve** | <img src="assets/icons/show.svg" width="22" alt="" /><br>**Show** | <img src="assets/icons/prove.svg" width="22" alt="" /><br>**Prove** |
+|:---:|:---:|:---:|:---:|:---:|
+| C++ · ESP32 | Python · PyTorch · YOLOv8 · OpenCV · scikit-learn · BirdNET | FastAPI · Flask · SQLite · Docker | React · TypeScript · Tailwind CSS · Leaflet | Solidity · Hardhat · SHA-256 hash chains |
 
-<!-- Add a third note in your own words, e.g. what surprised you building Sentinel Vault or LinkPulse. -->
+## open questions
 
-<br/>
+| Question | How I'd measure it |
+|---|---|
+| Does our URL-only phishing model still work on links reported *after* PhiUSIIL was collected? | Score newly reported phishing URLs and compare recall with the 99.52% holdout result |
+| Can species ID move from our simulator onto the ESP32 itself? | On-device inference time and battery draw per detection, checked against the simulator's labels |
+| How much does ghost-gear recall improve for every 100 frames labelled from the active-learning queue? | Recall on the same 398-image held-out split after each labelling round |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/priyanshubisht2611-prog/echosense/master/docs/images/demo.gif" width="85%" alt="EchoSense dashboard demo: species detections on a map with biodiversity metrics" />
-  <br/><sub>EchoSense: detections from field nodes landing on the live biodiversity map</sub>
-</p>
+## send a signal
 
-<br/>
+Do you have labelled side-scan sonar or Himalayan bird audio? I'd like to test against it. Reach me on [LinkedIn](https://www.linkedin.com/in/priyanshu-bisht-bh/) or by [email](mailto:priyanshubisht2611@gmail.com).
 
-### `stack, by layer`
-
-```text
-perception   PyTorch · YOLOv8 · OpenCV · scikit-learn · BirdNET · TensorFlow
-edge         C++ · ESP32 · LoRaWAN · MFCC / VAD on-device
-backend      Python · FastAPI · Flask · SQLite · Docker
-interface    React · TypeScript · Tailwind · Leaflet · Chart.js
-trust        SHA-256 hash chains · Merkle roots · Solidity · Hardhat
-```
-
-<br/>
-
-### `contact`
-
-[LinkedIn](https://www.linkedin.com/in/priyanshu-bisht-bh/) · [Email](mailto:priyanshubisht2611@gmail.com)
-
-<sub>Header is a hand-made SVG of a sonar waterfall, generated by <a href="assets/make_header.py"><code>assets/make_header.py</code></a>. No third-party banner services.</sub>
+<sub>The scope strips are generated by <a href="scope/build.py"><code>scope/build.py</code></a> and the header by <a href="assets/make_header.py"><code>assets/make_header.py</code></a>. The icons are hand-drawn. When these files change, a read-only CI check rebuilds the generated images and lints every SVG.</sub>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 32" width="880" height="32" role="img" aria-labelledby="t d">
+<title id="t">Trigger sweep</title><desc id="d">Oscilloscope bezel: trigger when signal is greater than noise, four channels, 12 seconds per sweep.</desc>
+<style>.run{animation:run 1.2s steps(1) infinite}@keyframes run{50%{opacity:.2}}@media (prefers-reduced-motion: reduce){.run{animation:none}}</style>
+<rect width="880" height="32" rx="8" fill="#111a22"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">
+  <circle class="run" cx="18" cy="16" r="5" fill="#7fd1c7"/>
+  <text x="32" y="21" fill="#7fd1c7" font-weight="700">RUN</text>
+  <text x="104" y="21" fill="#e6edf3">TRIG: signal &gt; noise</text>
+  <text x="420" y="21" fill="#8aa0a8">CH1–CH4</text>
+  <text x="864" y="21" fill="#ffb454" text-anchor="end">12 s/sweep</text>
+</g>
+</svg>

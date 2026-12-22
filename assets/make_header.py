@@ -44,7 +44,8 @@ paths = "".join(f'<path opacity="{b / 10:.1f}" d="{"".join(segs)}"/>' for b, seg
 targets = [(640, 70, 54, 30, 0.0), (1010, 165, 64, 34, 1.4), (760, 215, 46, 28, 2.8)]
 
 mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Priyanshu Bisht. Finding signal in noisy data.">
+svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">
+<title id="t">Priyanshu Bisht: finding signal in noisy data</title><desc id="d">An animated side-scan sonar waterfall scrolls on the right while amber boxes mark targets.</desc>
 <style>
   .wf {{ animation: scroll 14s linear infinite; }}
   @keyframes scroll {{ from {{ transform: translateY(0); }} to {{ transform: translateY(-{H}px); }} }}
@@ -83,6 +84,6 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
 </g>
 </svg>
 '''
-with open(sys.argv[1], "w", encoding="utf-8") as f:
+with open(sys.argv[1], "w", encoding="utf-8", newline="\n") as f:
     f.write(svg)
 print("wrote", sys.argv[1], len(svg), "bytes")
