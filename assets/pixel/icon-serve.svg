@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" role="img" aria-labelledby="t d">
+<title id="t">serve icon</title><desc id="d">Pixel icon for serve</desc>
+<style>@media (prefers-reduced-motion: reduce){[class]{animation:none!important}}</style>
+<path fill="#14213d" d="M2 0h12v1h-12zM1 1h14v1h-14zM0 2h16v1h-16zM0 3h5v1h-5zM6 3h2v1h-2zM9 3h7v1h-7zM0 4h5v1h-5zM6 4h2v1h-2zM9 4h2v1h-2zM12 4h4v1h-4zM0 5h4v1h-4zM10 5h1v1h-1zM13 5h3v1h-3zM0 6h4v1h-4zM10 6h2v1h-2zM13 6h3v1h-3zM0 7h4v1h-4zM10 7h1v1h-1zM12 7h4v1h-4zM0 8h5v1h-5zM9 8h7v1h-7zM0 9h6v1h-6zM8 9h8v1h-8zM0 10h6v1h-6zM8 10h8v1h-8zM0 11h6v1h-6zM8 11h8v1h-8zM0 12h5v1h-5zM7 12h9v1h-9zM0 13h16v1h-16zM1 14h14v1h-14zM2 15h12v1h-12z"/><path fill="#e8ecf1" d="M5 3h1v1h-1zM8 3h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1z"/><path fill="#ffd166" d="M11 4h1v1h-1zM11 5h2v1h-2zM12 6h1v1h-1zM11 7h1v1h-1z"/><path fill="#8a93a6" d="M4 5h6v1h-6zM4 6h6v1h-6zM4 7h6v1h-6zM5 8h4v1h-4zM6 9h2v1h-2zM6 10h2v1h-2zM6 11h2v1h-2zM5 12h2v1h-2z"/>
+</svg>

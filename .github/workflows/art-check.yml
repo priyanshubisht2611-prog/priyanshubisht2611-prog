@@ -1,12 +1,12 @@
-name: scope-check
+name: art-check
 
-# Rebuilds the oscilloscope SVGs and fails if the committed files are stale,
+# Rebuilds the pixel-art SVGs and fails if the committed files are stale,
 # then lints every SVG for unsafe or unreadable content. Read-only: never commits.
 on:
   push:
-    paths: ["scope/**", "assets/**", "README.md", ".github/workflows/scope-check.yml"]
+    paths: ["art/**", "assets/**", "README.md", ".github/workflows/art-check.yml"]
   pull_request:
-    paths: ["scope/**", "assets/**", "README.md", ".github/workflows/scope-check.yml"]
+    paths: ["art/**", "assets/**", "README.md", ".github/workflows/art-check.yml"]
 
 permissions:
   contents: read
@@ -20,10 +20,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Rebuild generated SVGs
-        run: |
-          python scope/build.py
-          python assets/make_header.py assets/header.svg
+        run: python art/build_all.py
       - name: Committed SVGs match the generator
         run: git diff --exit-code -- assets/
       - name: Lint SVGs
-        run: python scope/check_svg.py
+        run: python art/check_svg.py

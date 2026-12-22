@@ -6,7 +6,7 @@ Fails (exit 1) if an SVG in assets/ (recursively):
   - lacks <title> and <desc>,
   - is not well-formed XML,
   - (scope strips only) has text smaller than 12 px in viewBox units.
-Usage: python scope/check_svg.py   (from the repository root)
+Usage: python art/check_svg.py   (from the repository root)
 """
 import os
 import re
